@@ -9,7 +9,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($nome) || empty($cpf)) {
         $_SESSION['erro'] = 'Nome e CPF são obrigatórios!';
     } else {
-      
+
+// Verificação se o CPF já está cadastrado no banco     
         $sql_check = "SELECT id FROM clientes WHERE cpf = ?";
         $stmt_check = mysqli_prepare($conn, $sql_check);
         mysqli_stmt_bind_param($stmt_check, "s", $cpf);
@@ -19,12 +20,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (mysqli_stmt_num_rows($stmt_check) > 0) {
             $_SESSION['erro'] = 'Este CPF já está cadastrado!';
         } else {
-            
+
+// Prepared Statement para inserção segura (proteção contra SQL Injection)
             $sql = "INSERT INTO clientes (nome, cpf) VALUES (?, ?)";
             $stmt = mysqli_prepare($conn, $sql);
             
             mysqli_stmt_bind_param($stmt, "ss", $nome, $cpf);
-            
+           
             if (mysqli_stmt_execute($stmt)) {
                 $_SESSION['msg'] = 'Cliente cadastrado com sucesso!';
             } else {
