@@ -15,11 +15,12 @@ $result = mysqli_query($conn, $sql);
   <h1>Clientes</h1>
 
   <?php
-   
+   // Exibição de mensagens de sucesso
     if (isset($_SESSION['msg'])) {
         echo '<p style="color:green;">' . $_SESSION['msg'] . '</p>';
         unset($_SESSION['msg']); 
     }
+   //mensagens de erro 
     if (isset($_SESSION['erro'])) {
         echo '<p style="color:red;">' . $_SESSION['erro'] . '</p>';
         unset($_SESSION['erro']); 
@@ -31,6 +32,7 @@ $result = mysqli_query($conn, $sql);
     <tr><th>ID</th><th>Nome</th><th>CPF</th><th>Ações</th></tr>
     <?php
 
+// Variável $results alterada para $result
     if ($result) {
       while ($row = mysqli_fetch_assoc($result)) {
         echo '<tr>';
