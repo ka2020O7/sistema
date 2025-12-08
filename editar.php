@@ -7,24 +7,26 @@ if (!isset($_GET['id'])) {
 
 $id = $_GET['id'];
 
+// Processamento POST movido para antes da consulta
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = $_POST['nome'];
     $cpf = $_POST['cpf'];
 
-  
+ // Validação de campos vazios  
     if (empty($nome) || empty($cpf)) {
         $_SESSION['erro'] = 'Nome e CPF são obrigatórios!';
         header("Location: editar.php?id=$id");
         exit;
     }
 
-   
+// Prepared Statement + Correção da inversão de nome/cpf
     $sql_update = "UPDATE clientes SET nome = ?, cpf = ? WHERE id = ?";
     $stmt = mysqli_prepare($conn, $sql_update);
    
     mysqli_stmt_bind_param($stmt, "ssi", $nome, $cpf, $id);
 
+// Mensagens de feedback
     if (mysqli_stmt_execute($stmt)) {
         $_SESSION['msg'] = 'Cliente atualizado com sucesso!';
     } else {
@@ -35,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
+//Prepared Statement no SELECT
 
 $sql = "SELECT * FROM clientes WHERE id = ?";
 $stmt_get = mysqli_prepare($conn, $sql);
